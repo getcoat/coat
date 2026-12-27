@@ -1,4 +1,4 @@
-# coat
+# Coat
 
 This is a starting point, things here will change, and each feature is grilled before it's built. Decisions go to `docs/adr/`, terms to `GLOSSARY.md`, and each piece of work gets its own spec and tickets. If any of those disagree with this file, they win.
 
@@ -14,7 +14,7 @@ Shared configs alone don't solve it. ruff can extend only one local file, ty can
 
 ## The idea
 
-A project lists its layers in `coat.toml`, then coat writes the config files and runs the checks. A small bot may use one layer, a payment backend maybe five. The rules for writing code are the same in both, the backend just has more checks around it.
+A project lists its layers in `coat.toml`, then Coat writes the config files and runs the checks. A small bot may use one layer, a payment backend maybe five. The rules for writing code are the same in both, the backend just has more checks around it.
 
 ```toml
 # coat.toml
@@ -38,7 +38,7 @@ language = "typescript"
 layers = ["bitcart/app", "bitcart/strict"]
 ```
 
-coat itself knows only file formats, how to merge layers and how to run checks. Everything about ruff, ty, oxlint and the actual rules is in the layers, and they live in other repos.
+Coat itself knows only file formats, how to merge layers and how to run checks. Everything about ruff, ty, oxlint and the actual rules is in the layers, and they live in other repos.
 
 The commands should be the same everywhere:
 
@@ -55,13 +55,13 @@ The commands should be the same everywhere:
 
 ## How it should work
 
-- Generated files are normal files and are committed. Editors, agents and plain `ruff check` see the same rules as `coat check`, and if you delete coat, the repo still works
+- Generated files are normal files and are committed. Editors, agents and plain `ruff check` see the same rules as `coat check`, and if you delete Coat, the repo still works
 - Layers only add, one layer can't make another one weaker
 - You pick only the layers you need, e.g. a library never needs the service one
 - A layer can have a part for each language, so `strict` means the same thing in python and typescript but uses different tools
 - Layers are data: config files and templates with a few variables. If a check needs code, it's a separate program which the layer runs
 - For any setting you can find out which layer it came from
-- If a tool can share configs by itself (oxlint and typescript can), coat writes a small file that uses it. When ruff or ty can do the same, we can remove code from coat
+- If a tool can share configs by itself (oxlint and typescript can), Coat writes a small file that uses it. When ruff or ty can do the same, we can remove code from Coat
 
 ## Updating the layers
 
@@ -71,7 +71,7 @@ The commands should be the same everywhere:
 
 ## Releases
 
-coat runs on dev machines and in CI of every project which uses it, so releases must be well protected. Before anything important depends on it, PyPI and npm releases should be published from Github Actions with trusted publishing, without stored tokens.
+Coat runs on dev machines and in CI of every project which uses it, so releases must be well protected. Before anything important depends on it, PyPI and npm releases should be published from Github Actions with trusted publishing, without stored tokens.
 
 Downloading layers must never run any code. Running their checks does, so sources are always pinned.
 
@@ -89,13 +89,13 @@ Maybe later a company could add its own layers on top of someone else's. I won't
 
 Not in the first version: installing tools, caching, plugin system, dashboards, staged rollouts, rewriting it in Rust or Go.
 
-If updating the first projects to a second release of their layers isn't clearly easier than porting by hand, coat isn't worth it, and shared workflows and packages would be enough.
+If updating the first projects to a second release of their layers isn't clearly easier than porting by hand, Coat isn't worth it, and shared workflows and packages would be enough.
 
 ## Open questions
 
 Later ones depend on the earlier ones.
 
-1. What runs the checks, coat itself or prek? coat could write a prek config and call it, as prek has hook groups which fit `check` and `fix`. Then hooks, CI and terminal use the same list, but we depend on where prek goes and on its output
+1. What runs the checks, Coat itself or prek? Coat could write a prek config and call it, as prek has hook groups which fit `check` and `fix`. Then hooks, CI and terminal use the same list, but we depend on where prek goes and on its output
 2. How do layers merge? Maybe tables by key, lists add up, and if two layers set one value differently it's an error, unless one of them says it overrides the other
 3. Can a project loosen a rule from a layer, and does it need to give a reason?
 4. What is the minimum for every project? Do we need types and tests even for a one-off script?

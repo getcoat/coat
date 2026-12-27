@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/getcoat/coat/HEAD/assets/logo/animated/coat-check-dark.svg">
-    <img src="https://raw.githubusercontent.com/getcoat/coat/HEAD/assets/logo/animated/coat-check.svg" alt="coat" width="360">
+    <img src="https://raw.githubusercontent.com/getcoat/coat/HEAD/assets/logo/animated/coat-check.svg" alt="Coat" width="360">
   </picture>
 </h1>
 
