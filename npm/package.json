@@ -1,0 +1,16 @@
+{
+  "name": "getcoat",
+  "version": "0.0.1",
+  "description": "Opt-in layers of code quality for your projects. Early development.",
+  "keywords": ["code-quality", "linting", "standards", "configuration"],
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "coat": "coat.js",
+    "getcoat": "coat.js"
+  },
+  "files": ["coat.js"],
+  "engines": {
+    "node": ">=20"
+  }
+}

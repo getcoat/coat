@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>coat</title>
+  <path fill="#0E4A3A" d="M0 0H32V32H0Z"/>
+  <path fill="#F2A93B" d="M17.500 3C16.500 7.500 27 8.500 27 16.500C27 23.500 23 26 16 26C9 26 5 23.500 5 16.500C5 9.500 15.500 9 17.500 3Z"/>
+  <rect x="10.500" y="14" width="3.600" height="4.600" rx="1.800" fill="#0E4A3A"/>
+  <rect x="17.900" y="14" width="3.600" height="4.600" rx="1.800" fill="#0E4A3A"/>
+  <path fill="#1F8A66" d="M0 14.500L16 25L32 14.500V32H20L16 27L12 32H0Z"/>
+</svg>

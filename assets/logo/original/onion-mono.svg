@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>coat</title>
+  <mask id="coat-char-mono-head" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+    <path fill="#fff" d="M144 8C138 36 204 46 204 106C204 146 172 156 128 156C84 156 52 146 52 106C52 48 126 44 144 8Z"/>
+    <circle cx="102" cy="104" r="13"/>
+    <circle cx="154" cy="104" r="13"/>
+    <path stroke="#000" stroke-width="18" d="M36 98L128 152L220 98V256H36Z"/>
+  </mask>
+  <mask id="coat-char-mono-coat" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+    <path fill="#fff" d="M36 98L128 152L220 98L214 145L238 206a11 11 0 0 1-10 15H196V228H60V221H28a11 11 0 0 1-10-15L42 145Z"/>
+    <path fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M42 160L108 192L128 154L148 192L214 160"/>
+    <circle cx="128" cy="208" r="9"/>
+  </mask>
+  <g fill="currentColor">
+    <path d="M0 0H256V256H0Z" mask="url(#coat-char-mono-head)"/>
+    <path d="M0 0H256V256H0Z" mask="url(#coat-char-mono-coat)"/>
+    <path d="M76 236h44v4a10 10 0 0 1-10 10H86a10 10 0 0 1-10-10ZM136 236h44v4a10 10 0 0 1-10 10h-24a10 10 0 0 1-10-10Z"/>
+  </g>
+</svg>

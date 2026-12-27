@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>coat</title>
+  <path fill="#F2A93B" d="M76 226h44v14a10 10 0 0 1-10 10H86a10 10 0 0 1-10-10ZM136 226h44v14a10 10 0 0 1-10 10h-24a10 10 0 0 1-10-10Z"/>
+  <path fill="#1F8A66" d="M44 140H212L238 206a11 11 0 0 1-10 15H196V230a6 6 0 0 1-6 6H66a6 6 0 0 1-6-6V221H28a11 11 0 0 1-10-15Z"/>
+  <path fill="#F2A93B" d="M144 8C138 36 204 46 204 106C204 146 172 156 128 156C84 156 52 146 52 106C52 48 126 44 144 8Z"/>
+  <path fill="none" stroke="#C9781C" stroke-width="8" stroke-linecap="round" d="M112 51C88 64 76 78 75 96M150 51C169 64 180 78 181 96"/>
+  <circle cx="102" cy="108" r="12" fill="#0E4A3A"/>
+  <circle cx="154" cy="108" r="12" fill="#0E4A3A"/>
+  <path fill="#1F8A66" d="M36 98L128 152L220 98L214 160L148 192L128 152L108 192L42 160Z"/>
+  <path fill="none" stroke="#0E4A3A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M42 160L108 192L128 154L148 192L214 160M66 192L60 221M190 192L196 221"/>
+  <circle cx="128" cy="210" r="9" fill="#F2A93B"/>
+</svg>

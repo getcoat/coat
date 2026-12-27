@@ -1,0 +1,25 @@
+[project]
+name = "getcoat"
+version = "0.0.1"
+description = "Opt-in layers of code quality for your projects. Early development."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["code-quality", "linting", "standards", "configuration"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+coat = "getcoat.cli:main"
+getcoat = "getcoat.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.15"]
+build-backend = "uv_build"
