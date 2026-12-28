@@ -145,7 +145,7 @@ No code in either repo turns a check off with a comment in place. All exceptions
 
 ### Skills
 
-- The skills are used unchanged, the project adds nothing to them. So copying whole folders is enough today
+- Skills are whole folders with no values to fill in. So copying them is enough today
 - The lock file belongs to the tool which installs skills. If Coat copies skills too, there are two owners
 - Two skills have local changes and aren't in the lock file, so the lock file isn't a full list
 - One vendored skill brings its own CI workflow, scripts and agent guide. Tools which search the whole repo find them, so they need the skip settings above
