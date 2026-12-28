@@ -12,6 +12,10 @@ _Avoid_: Package, workspace, target
 A git repository with one `coat.toml`, holding one or more **projects**.
 _Avoid_: Project, monorepo
 
+**Repo-wide**:
+Existing once per **repo**, whichever **projects** pick the **layer** it comes from, e.g. the git hook. A file or a **check** can be repo-wide.
+_Avoid_: Global, shared, root
+
 **Layer**:
 A named set of files, **tools** and **checks** which a **project** can pick. It can have a part for each language and one for any language.
 _Avoid_: Preset, profile, template
