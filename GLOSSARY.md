@@ -11,3 +11,7 @@ _Avoid_: Package, workspace, target
 **Repo**:
 A git repository with one `coat.toml`, holding one or more **projects**.
 _Avoid_: Project, monorepo
+
+**Check**:
+Something Coat runs that passes or fails, and never changes files. Some checks also have a fix, which does.
+_Avoid_: Hook, task

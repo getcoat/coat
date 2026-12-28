@@ -45,17 +45,17 @@ The commands should be the same everywhere:
 | Command                  | Does                                                                                 |
 | ------------------------ | ------------------------------------------------------------------------------------ |
 | `coat sync`              | writes the config files, and removes ones a layer no longer has                      |
-| `coat check`             | fails if generated files were changed by hand or are outdated, then runs every check |
+| `coat check`             | fails if generated files were changed by hand or are outdated, then runs fast checks |
 | `coat fix`               | runs everything that can fix itself                                                  |
 | `coat test`              | runs the tests                                                                       |
-| `coat ci`                | `check`, then `test`                                                                 |
+| `coat ci`                | runs everything, slow checks and tests too                                           |
 | `coat explain <setting>` | shows which layer set it                                                             |
 
 0.0.1 has none of this. Its `coat check` just runs a list of commands from `coat.toml`, and that format will be replaced.
 
 ## How it should work
 
-- Generated files are normal files and are committed. Editors, agents and plain `ruff check` see the same rules as `coat check`, and if you delete Coat, the repo still works
+- Generated files are normal files and are committed. Editors, agents and plain `ruff check` see the same rules as `coat check`, and if you delete Coat, the tools still work with the same rules
 - Layers only add, one layer can't make another one weaker
 - You pick only the layers you need, e.g. a library never needs the service one
 - A layer can have a part for each language, so `strict` means the same thing in python and typescript but uses different tools
@@ -95,11 +95,10 @@ If updating the first projects to a second release of their layers isn't clearly
 
 Later ones depend on the earlier ones.
 
-1. What runs the checks, Coat itself or prek? Coat could write a prek config and call it, as prek has hook groups which fit `check` and `fix`. Then hooks, CI and terminal use the same list, but we depend on where prek goes and on its output
-2. How do layers merge? Maybe tables by key, lists add up, and if two layers set one value differently it's an error, unless one of them says it overrides the other
-3. Can a project loosen a rule from a layer, and does it need to give a reason?
-4. What is the minimum for every project? Do we need types and tests even for a one-off script?
-5. Are commit hooks in the smallest layer or in a later one?
-6. How does an old repo join? Either accept existing problems in a baseline and block only new ones, or fix everything first
-7. How do we download and pin layers? Is a git tag enough, or should the commit be saved in a lock file?
-8. How do updates arrive? E.g. a renovate PR with `coat sync` run on it
+1. How do layers merge? Maybe tables by key, lists add up, and if two layers set one value differently it's an error, unless one of them says it overrides the other
+2. Can a project loosen a rule from a layer, and does it need to give a reason?
+3. What is the minimum for every project? Do we need types and tests even for a one-off script?
+4. Are commit hooks in the smallest layer or in a later one?
+5. How does an old repo join? Either accept existing problems in a baseline and block only new ones, or fix everything first
+6. How do we download and pin layers? Is a git tag enough, or should the commit be saved in a lock file?
+7. How do updates arrive? E.g. a renovate PR with `coat sync` run on it
