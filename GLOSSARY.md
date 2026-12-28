@@ -15,3 +15,15 @@ _Avoid_: Project, monorepo
 **Check**:
 Something Coat runs that passes or fails, and never changes files. Some checks also have a fix, which does.
 _Avoid_: Hook, task
+
+**Owned**:
+Written by Coat and changed only through it: a whole file, a **key** or a **block**. Everything else in a file belongs to the **project**.
+_Avoid_: Managed, generated
+
+**Key**:
+A named setting in a file the **project** also edits, with everything under it, e.g. all of `tool.ruff`.
+_Avoid_: Table, section
+
+**Block**:
+The lines between Coat's two marker comments in a text file the **project** also edits.
+_Avoid_: Section, region
