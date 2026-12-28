@@ -16,7 +16,7 @@ Checked on 2026-12-28 against just 1.60.0, the latest release. It uses the same 
 3. **Output of parallel checks is mixed line by line.** just doesn't hold output back, and a request to do so was refused. `--jobs 1` keeps it apart, but then nothing runs in parallel.
 4. **just does nothing for commits.** It has no staged files, no hiding of unstaged edits, no file patterns and no hook install. So C still needs a prek hook, or the same code as B.
 5. **It lives beside a project's own commands better than prek.** Coat can own one whole file, and the project adds one line to its justfile. prek has no includes.
-6. **Its format is safer than prek's, but its PyPI package is weaker.** just is at 1.x with a written promise not to break justfiles, and Coat needs nothing unstable. But `rust-just` on PyPI is made by another person, and in 7 of its last 18 releases the source isn't the same as in just's release with that number.
+6. **Its format is safer than prek's, but its PyPI package is weaker.** just is at 1.x with a written promise not to break justfiles, and Coat needs nothing unstable. But `rust-just` on PyPI is made by another person, and 7 of its last 18 releases also have a few newer commits from just's main branch.
 
 So just covers the list of checks, their order and running them. It doesn't cover results or commits.
 
@@ -227,7 +227,7 @@ None of it is unstable. [The unstable features](https://github.com/casey/just/bl
 
 - [`rust-just`](https://pypi.org/project/rust-just/) is made by [`gnpaone`](https://github.com/gnpaone/rust-just), its only PyPI owner. just's README lists it as a way to install. **[read]**
 - Their repo [copies just's code every day](https://github.com/gnpaone/rust-just/blob/master/.github/workflows/sync.yml) and [builds the wheels itself](https://github.com/gnpaone/rust-just/blob/master/.github/workflows/py-release.yml) in GitHub Actions. **[read]**
-- **A version on PyPI isn't always the same code as just's release with that number.** Their copy is taken from the main branch, sometimes hours after the release. I compared the tags of the last 18 releases in both repos. In 7 of them the Rust source was different: 1.46.0, 1.47.0, 1.49.0, 1.53.0, 1.54.0, 1.55.1 and 1.56.0. The four newest ones match. **[ran]** This counts only files which both have. The copy also keeps files just has deleted, but they aren't compiled.
+- **A version on PyPI can have newer code than just's release with that number.** Their copy is taken from the main branch, sometimes hours after the release. I compared just's tags of the last 18 releases with the tags in their repo and with the source packages on PyPI. 11 are the same, the four newest among them. The other 7 are the same as a later commit on just's main branch, 1 to 10 commits after the release: 1.46.0, 1.47.0, 1.49.0, 1.53.0, 1.54.0, 1.55.1 and 1.56.0. I found no changes of their own there. **[ran]** The copy also keeps files just has deleted, but they aren't compiled.
 - It reaches the built package too. `rust-just` 1.54.0 accepts `set minimum-version`, which isn't in just's 1.54.0 source and came in 1.55.0. **[ran]**
 - The workflow is set up for trusted publishing. But the macOS files of the four releases I looked at, 1.60.0 among them, have no attestations on PyPI. prek's do. **[read]**
 - The last three releases came to PyPI 6 to 21 hours after GitHub. For 1.60.0 the automatic run was cancelled and a second one was started by hand. **[read]**
@@ -250,7 +250,7 @@ None of it is unstable. [The unstable features](https://github.com/casey/just/bl
 
 - When `[defer]` or results as data come to just, or if they come at all.
 - Why the PyPI files have no attestations.
-- If the PyPI wheels are built from exactly what is in the `rust-just` tags. I compared only the repos.
+- If the PyPI wheels are built from exactly what is in the `rust-just` tags. I compared only the repos and the source packages.
 - If the exit codes are a promise. The README speaks only about justfiles and commands.
 - Behaviour on Windows and Linux. Everything was run on macOS.
 - Speed on a real project, compared with prek or Coat running the same commands.
