@@ -16,6 +16,10 @@ _Avoid_: Project, monorepo
 Something Coat runs that passes or fails, and never changes files. Some checks also have a fix, which does.
 _Avoid_: Hook, task
 
+**Tool**:
+A program a **check** runs, e.g. ruff. A layer sets its minimum version, and the **project** has the real one.
+_Avoid_: Linter, dependency
+
 **Owned**:
 Written by Coat and changed only through it: a whole file, a **key** or a **block**. Everything else in a file belongs to the **project**.
 _Avoid_: Managed, generated
