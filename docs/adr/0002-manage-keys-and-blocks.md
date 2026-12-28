@@ -1,6 +1,6 @@
-# Coat owns keys and blocks, not only whole files
+# Coat manages keys and blocks, not only whole files
 
-Files like `pyproject.toml`, `.gitignore` and `AGENTS.md` have both shared text and the project's own. So a layer can own a whole file, a key in a TOML file with everything under it (`tool.ruff` or only `tool.uv.exclude-newer`), or one marked block in a text file. A committed list has a hash for each of them, so Coat can find manual changes without network and knows what to remove.
+Files like `pyproject.toml`, `.gitignore` and `AGENTS.md` have both shared text and the project's own. So Coat can manage a whole file, a key in a TOML file with everything under it (`tool.ruff` or only `tool.uv.exclude-newer`), or one marked block in a text file. A committed list has a hash for each of them, so Coat can find manual changes without network and knows what to remove.
 
 ## Considered options
 
